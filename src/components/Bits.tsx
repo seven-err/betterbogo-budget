@@ -4,14 +4,27 @@ import type { Async } from '../lib/portal-context';
 import { usePortal } from '../lib/portal-context';
 import type { Reason } from '../lib/scope';
 
-/** The plain status, as the API words it, with the group's colour. */
-export function StatusChip({ group, label, held }: { group: BridgeGroup; label: string; held?: boolean }) {
+/** Plain status chip with colour dot and unconfirmed-match flag when held. */
+export function StatusChip({
+  group,
+  label,
+  held,
+  pill,
+}: {
+  group: BridgeGroup;
+  label: string;
+  held?: boolean;
+  pill?: boolean;
+}) {
   return (
-    <span className="status">
+    <span className={pill ? 'status-pill' : 'status'}>
       <span className={`status-dot g-${group}`} aria-hidden="true" />
       <span>{label}</span>
       {held && (
-        <span className="tag tag-warn" title="Unconfirmed match: the pairing is fuzzy or ambiguous.">
+        <span
+          className="tag tag-warn"
+          title="Matched on a similar title rather than an exact word-for-word match."
+        >
           unconfirmed match
         </span>
       )}
@@ -26,9 +39,13 @@ export function ReasonTags({ reasons }: { reasons: Reason[] }) {
         <span
           key={r.kind + r.label}
           className={`tag ${r.kind === 'office' ? 'tag-office' : 'tag-place'}`}
-          title={r.kind === 'office' ? `Listed under ${r.label}` : `The title names ${r.label}`}
+          title={
+            r.kind === 'office'
+              ? `Listed under ${r.label}`
+              : `The official project title specifically names ${r.label}`
+          }
         >
-          {r.kind === 'office' ? 'DPWH office' : `names ${r.label}`}
+          {r.kind === 'office' ? 'DPWH office' : `Names "${r.label}"`}
         </span>
       ))}
     </span>
@@ -39,7 +56,7 @@ export function ReasonTags({ reasons }: { reasons: Reason[] }) {
 export function Disclaimers({ items, compact }: { items: Disclaimer[]; compact?: boolean }) {
   if (!items.length) return null;
   return (
-    <aside className={`disclaimers${compact ? ' compact' : ''}`} aria-label="Disclaimers">
+    <aside className={`disclaimers${compact ? ' compact' : ''}`} aria-label="Official data notices">
       {items.map((d) => (
         <p key={d.id}>
           <strong>{d.title}</strong> {d.body}{' '}
@@ -53,13 +70,21 @@ export function Disclaimers({ items, compact }: { items: Disclaimer[]; compact?:
 }
 
 /** Render `ready`, or a loading line, or the error with a retry. */
-export function Await<T>({ state, children, what }: { state: Async<T>; children: (value: T) => ReactNode; what: string }) {
+export function Await<T>({
+  state,
+  children,
+  what,
+}: {
+  state: Async<T>;
+  children: (value: T) => ReactNode;
+  what: string;
+}) {
   const { retry } = usePortal();
   if (state.status === 'ready') return <>{children(state.value)}</>;
   if (state.status === 'loading') {
     return (
       <div className="state" role="status">
-        <span className="spinner" aria-hidden="true" /> Loading {what} from the Budget API…
+        <span className="spinner" aria-hidden="true" /> Loading {what}…
       </div>
     );
   }
@@ -68,7 +93,7 @@ export function Await<T>({ state, children, what }: { state: Async<T>; children:
       <p>
         <strong>Could not load {what}.</strong> {state.error.message}
       </p>
-      <button type="button" className="button" onClick={retry}>
+      <button type="button" className="button button-primary" onClick={retry}>
         Try again
       </button>
     </div>

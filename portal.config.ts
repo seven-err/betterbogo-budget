@@ -11,6 +11,7 @@ export default defineConfig({
   shortName: 'Bogo City',
   logo: '/brand/bogo-seal.webp',
   siteUrl: 'https://betterbogo-budget.vercel.app',
+  buildYourOwnStrip: false,
   operator: {
     name: 'BetterBogo',
     url: 'https://betterbogo.vercel.app',

@@ -1,78 +1,145 @@
 /* =============================================================
-   Theme: the budget.bettergov.ph tokens, so every portal reads as
-   part of the same family. Change the accent here if a fork must,
-   but keep the type roles.
+   Theme: BetterBogo "Bogo Forest" design tokens
+   Palette: #DAD7CD · #A3B18A · #588157 · #3A5A40 · #344E41
 
-   Republic of the Philippines brand guidelines, section 04:
-   "Figtree speaks. Inter works. Mono labels."
+   Matches the main BetterBogo civic portal (betterbogo.vercel.app):
+   Manrope for display, body, and figures; JetBrains Mono for
+   metadata labels only (never sentences).
+
+   Contrast on white (WCAG 2.1 AA):
+     ink (#1b2a22) 14.5:1 · ink-2 (#344e41) 8.9:1
+     accent (#3a5a40) 7.6:1 · white on band (#3a5a40) 7.6:1
+     seal (#dad7cd) on band (#3a5a40) 5.3:1 · on footer (#344e41) 6.2:1
    ============================================================= */
 
 :root {
-  /* Paper and ink */
+  /* Paper and ink — warm stone & deep forest ink */
   --paper: #ffffff;
-  --paper-2: #f4f7fc;
-  --paper-3: #eceef2;
-  --rule: #d4d8e0;
-  --rule-soft: #e7eaef;
-  --ink: #11151c;
-  --ink-2: #2b3340;
-  --ink-3: #5b6373;
-  --ink-mute: #8a92a1;
+  --paper-2: #f4f3ee;
+  --paper-3: #dad7cd;
+  --rule: #dad7cd;
+  --rule-strong: #a3b18a;
+  --rule-soft: #e8e6de;
+  --ink: #1b2a22;
+  --ink-2: #344e41;
+  --ink-3: #4a5d52;
+  --ink-mute: #76857a;
 
-  /* Accents — aligned with BetterBogo "Bogo Forest" palette */
-  --accent: #3a5a40;        /* Hunter Green (7.6:1 on white) */
-  --accent-deep: #344e41;   /* Brunswick Green */
-  --accent-soft: #eef2e9;   /* Soft Sage wash */
-  --positive: #3a6b3a;
-  --negative: #b8341f;
-  --neutral: #8a7c5a;
+  /* Bogo Forest accents */
+  --accent: #3a5a40;        /* Hunter Green — links, CTAs, hero band */
+  --accent-deep: #344e41;   /* Brunswick Green — dark cards, utility bar, footer */
+  --accent-sage: #588157;   /* Fern Green — editorial secondary accent */
+  --accent-moss: #a3b18a;   /* Sage / Moss — subtle highlights */
+  --accent-soft: #eef2e9;   /* Soft sage wash — active pills & hover */
+  --seal: #dad7cd;          /* Timberwolf Stone — eyebrows/accents on dark bands */
+  --on-band: #ffffff;
 
-  /* Type roles */
-  --font-hero: "Figtree", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Semantic status colours */
+  --positive: #2f6840;
+  --positive-soft: #eaf4ec;
+  --negative: #d21b22;      /* Alert Red — urgency / decreases only */
+  --negative-ink: #99161b;
+  --negative-soft: #fdf2f2;
+  --warn: #8a6a16;
+  --warn-soft: #faf6e8;
+  --warn-border: #dfd1a0;
+  --neutral: #76857a;
 
-  /* Layout */
+  /* Type roles — identical to BetterBogo */
+  --font-hero: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Radii & layout */
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --radius-pill: 999px;
   --page: 1280px;
-  --gutter: 32px;
+  --gutter: 28px;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html, body {
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+html,
+body {
   margin: 0;
   padding: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.5;
-  font-feature-settings: "ss01", "cv11", "tnum";
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-#root { min-height: 100svh; display: flex; flex-direction: column; }
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
 
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--accent-deep); }
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
+a:hover {
+  color: var(--accent-deep);
+}
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
 
-h1, h2, h3 {
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-hero);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.12;
+  line-height: 1.15;
   margin: 0;
+  color: var(--ink);
 }
 
 .sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Mono labels: metadata only, never sentences. */
@@ -80,18 +147,31 @@ h1, h2, h3 {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
-.eyebrow .sep { color: var(--ink-mute); padding: 0 6px; }
+
+.eyebrow .sep {
+  color: var(--ink-mute);
+  padding: 0 6px;
+}
+
 .label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
-.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.muted { color: var(--ink-3); }
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--ink-3);
+}
