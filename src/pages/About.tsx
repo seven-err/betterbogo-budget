@@ -238,7 +238,7 @@ function AboutView({ scope, overview }: { scope: ScopeResult; overview: Overview
                       </span>
                     )}
                   </span>
-                  <span role="cell">{label(q.dataset)}</span>
+                  <span role="cell" data-label="Program">{label(q.dataset)}</span>
                   <span role="cell" className="r num" data-label="Found">
                     {count(q.total)}
                   </span>
@@ -403,7 +403,7 @@ function GaaQuestions() {
                       </span>
                     )}
                   </span>
-                  <span role="cell">{departmentShort(q.department)}</span>
+                  <span role="cell" data-label="National agency">{departmentShort(q.department)}</span>
                   <span role="cell" className="r num" data-label="Found">
                     {count(q.matched)}
                   </span>

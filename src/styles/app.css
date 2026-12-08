@@ -375,6 +375,7 @@
   background: #fff;
   border-color: #fff;
   color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .hero-btn-ghost {
@@ -389,13 +390,21 @@
   font-size: 14px;
   text-decoration: none;
   border: 1px solid rgba(218, 215, 205, 0.35);
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .hero-btn-ghost:hover {
-  background: var(--accent-deep);
+  background: rgba(255, 255, 255, 0.12);
   border-color: var(--seal);
   color: #fff;
+  transform: translateY(-1px);
+}
+
+.hero-band :focus-visible,
+.footer :focus-visible,
+.bento-card-dark :focus-visible,
+.utility-bar :focus-visible {
+  outline-color: var(--seal);
 }
 
 /* Integrated 2x2 masthead summary card (mirrors BetterBogo pages) */
@@ -592,6 +601,7 @@
   gap: 8px;
 }
 
+.bento-card-dark h2,
 .bento-card-dark h3,
 .bento-card-dark .bento-title {
   color: #fff;
@@ -606,12 +616,12 @@
   color: rgba(255, 255, 255, 0.86);
 }
 
-.bento-card-dark a {
+.bento-card-dark a:not(.hero-btn-primary):not(.hero-btn-ghost) {
   color: var(--seal);
   font-weight: 600;
 }
 
-.bento-card-dark a:hover {
+.bento-card-dark a:not(.hero-btn-primary):not(.hero-btn-ghost):hover {
   color: #fff;
 }
 
@@ -735,6 +745,14 @@
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(218, 215, 205, 0.35);
   color: #fff;
+}
+
+.hero-band .status-dot {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+
+.hero-band .g-house_only {
+  background: var(--seal);
 }
 
 .status-dot {
@@ -1869,6 +1887,10 @@
   border-top: 1px solid var(--rule);
 }
 
+.disclosure-box code {
+  background: var(--paper);
+}
+
 code {
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -1969,13 +1991,13 @@ code {
   color: var(--seal);
 }
 
-.footer a {
+.footer a:not(.hero-btn-ghost):not(.hero-btn-primary) {
   color: #fff;
   text-decoration: underline;
   text-decoration-color: rgba(218, 215, 205, 0.45);
 }
 
-.footer a:hover {
+.footer a:not(.hero-btn-ghost):not(.hero-btn-primary):hover {
   color: var(--seal);
   text-decoration-color: var(--seal);
 }
@@ -2065,8 +2087,18 @@ code {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .queries .tr > span:first-child {
+  .queries .tr > span:first-child,
+  .queries .tr > span:nth-child(2) {
     grid-column: 1 / -1;
+  }
+
+  .queries .tr > span:nth-child(2)[data-label]::before {
+    content: attr(data-label) ': ';
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
   }
 
   .gtable .tr {
